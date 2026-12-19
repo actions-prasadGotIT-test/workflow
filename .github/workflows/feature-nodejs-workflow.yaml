@@ -25,8 +25,7 @@ jobs:
 
       - name: get the version
         run: |
-        # if you store it in GITHUB_ENV, you can use in other steps in the same job
-        echo "APP_VERSION=${GITHUB_SHA::9}" >> "$GITHUB_ENV"
+          echo "APP_VERSION=${GITHUB_SHA::9}" >> "$GITHUB_ENV"
 
       - name: print inputs
         run: |
@@ -49,7 +48,7 @@ jobs:
          aws-region: us-east-1
          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-         
+
       - name: push image
         run: |
          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${ACC_ID}.dkr.ecr.us-east-1.amazonaws.com
