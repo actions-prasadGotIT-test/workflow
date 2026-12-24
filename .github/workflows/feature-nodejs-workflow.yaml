@@ -14,7 +14,7 @@ on:
 env:
   ACC_ID: 182312754465
 jobs:
-  feature-nodejs-workflow:
+  dev-nodejs-workflow:
     runs-on: self-hosted
     steps:
       - name: checkout code
